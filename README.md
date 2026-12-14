@@ -9,7 +9,7 @@
 
 根本卓哉 — 2026年9月 — 公開ノート（査読前）
 
-<!-- 読む時間:ここから -->読むのにかかる時間の目安は約 11 分です（本文 5323 字を、一分に 500 字として `verification/update_reading_time.js` が数えました）。<!-- 読む時間:ここまで -->
+<!-- 読む時間:ここから -->読むのにかかる時間の目安は約 11 分です（本文 5409 字を、一分に 500 字として `verification/update_reading_time.js` が数えました）。<!-- 読む時間:ここまで -->
 
 DOI [`10.5281/zenodo.22765695`](https://doi.org/10.5281/zenodo.22765695)
 
@@ -200,7 +200,7 @@ DOI [`10.5281/zenodo.22765695`](https://doi.org/10.5281/zenodo.22765695)
 
 ## 外部の反応
 
-外部から受けた評価と、出した先の結果は、[外部からの評価](https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/docs/external-evaluations.md)にまとめて記録しています。その記録の「受けた評価」と「出した先」の表に、本稿を対象にした行はありません。
+外部から受けた評価と、出した先の結果は、[外部からの評価](https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/docs/external-evaluations.md)にまとめて記録しています。その記録の「出した先」の表に、本稿の行が一つあります。2026-12-07 に、英語版（Naming as Self-Experiment）を PhilArchive に置いた行です（記号は NEMNAS）。「受けた評価」の表に、本稿を対象にした行はありません。
 
 
 ## 発展途上であること
