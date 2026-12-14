@@ -308,7 +308,9 @@ ok('読んでいない典拠が、第六節と論文の正誤表に結ばれて�
 
 /* **外部の反応は、外部評価の記録から写す。**記録の所在へのリンクが両方の面にあること。
  * 兄弟ディレクトリに cpsbvbng26-dotcom があれば（ECOSYSTEM_ROOT でも指せる）、
- * 記録の二つの表に本稿の行が本当に無いかを見る。無ければ形だけを見る。 */
+ * 記録の二つの表の本稿の行を、表ごとに数える。無ければ形だけを見る。
+ * 2026-12-07 に、英語版を PhilArchive に置いた行（NEMNAS）が「出した先」に入った。紙面は「行はありません」のままで、
+ * 2026-12-14 に、紙面の文と、この検査を合わせた。「受けた評価」は 0 行、「出した先」は NEMNAS の 1 行だけ。 */
 {
   const SRC = 'https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/docs/external-evaluations.md';
   const rmRaw = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
@@ -318,21 +320,26 @@ ok('読んでいない典拠が、第六節と論文の正誤表に結ばれて�
   let 行 = null;
   if (fs.existsSync(f)) {
     const t = fs.readFileSync(f, 'utf8');
-    行 = [];
+    行 = {};
     for (const h of ['## 受けた評価', '## 出した先']) {
+      行[h] = [];
       const i = t.indexOf(h);
-      if (i < 0) continue;
+      if (i < 0) { 行[h] = null; continue; }
       const ls = t.slice(i).split('\n');
       let k = ls.findIndex((l) => l.startsWith('|'));
-      for (; k >= 0 && k < ls.length && ls[k].startsWith('|'); k++) 行.push(ls[k]);
+      for (; k >= 0 && k < ls.length && ls[k].startsWith('|'); k++) 行[h].push(ls[k]);
+      行[h] = 行[h].filter((l) => /自己実験としての名乗り|独我流|solitary-school|Naming as Self-Experiment|NEMNAS/.test(l));
     }
-    行 = 行.filter((l) => /自己実験としての名乗り|独我流|solitary-school/.test(l));
   }
+  const 合う = 行 === null || (行['## 受けた評価'] !== null && 行['## 受けた評価'].length === 0
+    && 行['## 出した先'] !== null && 行['## 出した先'].length === 1
+    && 行['## 出した先'][0].indexOf('| PhilArchive |') === 0 && 行['## 出した先'][0].indexOf('`NEMNAS`') >= 0);
   ok('外部の反応が、外部評価の記録と合う',
      rmRaw.indexOf('](' + SRC + ')') >= 0 && hRaw.indexOf('href="' + SRC + '"') >= 0
-     && md.indexOf('その記録の「受けた評価」と「出した先」の表に、本稿を対象にした行はありません。') >= 0
-     && (行 === null || 行.length === 0),
-     行 === null ? '兄弟に記録が無いので、所在と文だけを見た' : '記録の行 ' + 行.length);
+     && md.indexOf('その記録の「出した先」の表に、本稿の行が一つあります。2026-12-07 に、英語版（Naming as Self-Experiment）を PhilArchive に置いた行です（記号は NEMNAS）。「受けた評価」の表に、本稿を対象にした行はありません。') >= 0
+     && 合う,
+     行 === null ? '兄弟に記録が無いので、所在と文だけを見た'
+       : ('受けた評価 ' + (行['## 受けた評価'] || []).length + ' 行 / 出した先 ' + (行['## 出した先'] || []).length + ' 行'));
 }
 
 /* **散文に数を書いたら、その数を機械で確かめられるようにする**（決めごと 5）。
